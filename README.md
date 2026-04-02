@@ -1,58 +1,96 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <br>
+  <img src="./public/logo.svg" width="120" alt="Authics Logo">
+  <h1 align="center">Authics</h1>
+  <p align="center">
+    <strong>Sistema de autenticação de usuários com Laravel e Livewire Volt.</strong>
+  </p>
+  <p align="center">
+    <a href="https://laravel.com/"><img src="https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel 13"></a>
+    <a href="https://livewire.laravel.com/"><img src="https://img.shields.io/badge/Livewire_Volt-4-FB70A9?style=for-the-badge&logo=livewire&logoColor=white" alt="Livewire 4 Volt"></a>
+    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/TailwindCSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="TailwindCSS"></a>
+    <a href="https://frankenphp.dev/"><img src="https://img.shields.io/badge/FrankenPHP-00ADD8?style=for-the-badge&logo=go&logoColor=white" alt="FrankenPHP"></a>
+    <a href="https://pestphp.com/"><img src="https://img.shields.io/badge/PEST-F9D242?style=for-the-badge&logo=php&logoColor=black" alt="PEST"></a>
+  </p>
 </p>
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Sobre o Projeto
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**Authics** é uma aplicação de autenticação de usuários construída com **Laravel 13**, **Livewire Volt** e **Tailwind CSS**. O projeto permite que um usuário se cadastre, faça login, edite seus dados pessoais e faça upload de foto de perfil.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Funcionalidades
+- **Cadastro** com Nome, E-mail, Senha e Confirmação de Senha
+- **Login e Logout** com proteção contra brute-force (Rate Limiting)
+- **Edição de Perfil**: Nome, E-mail e Senha
+- **Upload de Foto de Perfil** com armazenamento local
+- **Validações**: E-mail duplicado em tempo real, senhas fortes, campos obrigatórios
+- **Middleware**: Rotas protegidas com `auth`, `verified` e `guest`
+- **Componentes Blade** reutilizáveis para inputs, botões, navbar e footer
 
-## Learning Laravel
+### Arquitetura
+- **Service-Repository Pattern**: Lógica de negócios isolada em `App\Services`, acesso a dados em `App\Repositories`
+- **Livewire Volt**: Componentes single-file com PHP + Blade integrados
+- **PEST PHP**: Suite de testes unitários e de feature
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Como Rodar o Projeto
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Pré-requisitos
+- PHP 8.2+
+- Composer
+- Node.js / npm
+- MySQL ou SQLite
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Instalação
 
 ```bash
-composer require laravel/boost --dev
+# 1. Instalar dependências
+composer install
+npm install && npm run build
 
-php artisan boost:install
+# 2. Configurar ambiente
+cp .env.example .env
+php artisan key:generate
+
+# 3. Configurar banco de dados no .env e rodar migrations
+php artisan migrate
+
+# 4. Criar link simbólico para storage (upload de fotos)
+php artisan storage:link
+
+# 5. Iniciar o servidor
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Acesse: **http://localhost:8000**
 
-## Contributing
+### Via Docker (FrankenPHP)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+cp .env.example .env
+docker-compose up -d --build
+docker-compose exec app php artisan key:generate
+docker-compose exec app php artisan migrate
+docker-compose exec app php artisan storage:link
+```
 
-## Code of Conduct
+Acesse: **http://localhost:8000**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Testes
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Rodar toda a suite de testes
+./vendor/bin/pest
 
-## License
+# Via Docker
+docker-compose exec app ./vendor/bin/pest
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Os testes cobrem:
+- **Feature**: Registro, Login, Logout, Atualização de perfil, Troca de senha
+- **Unit**: AuthService, RegistrationService, UserRepository
