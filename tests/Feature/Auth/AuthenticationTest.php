@@ -15,8 +15,8 @@ test('users can authenticate using the login screen', function () {
     $user = User::factory()->create();
 
     $component = Volt::test('pages.auth.login')
-        ->set('form.email', $user->email)
-        ->set('form.password', 'password');
+        ->set('email', $user->email)
+        ->set('password', 'password');
 
     $component->call('login');
 
@@ -31,8 +31,8 @@ test('users can not authenticate with invalid password', function () {
     $user = User::factory()->create();
 
     $component = Volt::test('pages.auth.login')
-        ->set('form.email', $user->email)
-        ->set('form.password', 'wrong-password');
+        ->set('email', $user->email)
+        ->set('password', 'wrong-password');
 
     $component->call('login');
 
@@ -52,7 +52,7 @@ test('navigation menu can be rendered', function () {
 
     $response
         ->assertOk()
-        ->assertSeeVolt('layout.navigation');
+        ->assertSeeVolt('components.ui.navbar');
 });
 
 test('users can logout', function () {
@@ -60,7 +60,7 @@ test('users can logout', function () {
 
     $this->actingAs($user);
 
-    $component = Volt::test('layout.navigation');
+    $component = Volt::test('components.ui.navbar');
 
     $component->call('logout');
 

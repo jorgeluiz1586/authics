@@ -17,7 +17,19 @@ new class extends Component
             'password' => ['required', 'string', 'current_password'],
         ]);
 
-        tap(Auth::user(), $logout(...))->delete();
+        $user = Auth::user();
+
+        $logout();
+
+        $user->update([
+            'name' => '[deleted]',
+            'email' => 'deleted_' . $user->id . '@removed.com',
+            'avatar' => null,
+            'password' => '',
+            'remember_token' => null,
+        ]);
+
+        $user->delete();
 
         $this->redirect('/', navigate: true);
     }
